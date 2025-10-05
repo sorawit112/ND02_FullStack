@@ -1,0 +1,240 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f0f2f5;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #333;
+}
+
+/* Filter and Sort Section */
+.filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.filter-group, .sort-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.filter-options {
+    display: flex;
+    gap: 10px;
+}
+
+select {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: white;
+}
+
+select[multiple] {
+    min-height: 100px;
+}
+
+button#sortOrder {
+    padding: 8px 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Main Content */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+}
+
+/* Map Container and Legend */
+.map-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Factory Map */
+.factory-map {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    height: 500px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+/* Map Legend */
+.map-legend {
+    background-color: white;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.map-legend h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #333;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.legend-color {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+/* Random Button */
+.random-group {
+    margin-left: 20px;
+}
+
+.random-button {
+    padding: 8px 16px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.random-button:hover {
+    background-color: #218838;
+}
+
+.random-button:active {
+    transform: scale(0.98);
+}
+
+.robot-marker {
+    position: absolute;
+    width: clamp(25px, 3vw, 30px); /* Responsive size with min/max limits */
+    height: clamp(25px, 3vw, 30px);
+    background-color: #007bff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: clamp(12px, 1.5vw, 14px); /* Responsive font size */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform: translate(-50%, -50%); /* Center the marker on its position */
+}
+
+.robot-marker:hover {
+    transform: scale(1.1);
+    z-index: 2;
+}
+
+/* Robot Cards */
+.robot-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.robot-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.robot-card h3 {
+    color: #333;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status-indicator {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+    align-items: center;
+}
+
+.battery-bar {
+    width: 100%;
+    height: 20px;
+    background-color: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 5px 0;
+}
+
+.battery-level {
+    height: 100%;
+    background-color: #4CAF50;
+    transition: width 0.3s ease;
+}
+
+/* Status Colors */
+.Idle { background-color: #808080; }
+.Waiting { background-color: #FFA500; }
+.Navigating { background-color: #4CAF50; }
+.Charging { background-color: #2196F3; }
+.Homing { background-color: #9C27B0; }
+
+/* Battery Level Colors */
+.battery-critical { background-color: #ff4444 !important; }
+.battery-low { background-color: #ffbb33 !important; }
+.battery-medium { background-color: #00C851 !important; }
+.battery-high { background-color: #007E33 !important; }

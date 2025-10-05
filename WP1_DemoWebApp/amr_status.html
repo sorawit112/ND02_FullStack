@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMR Fleet Status</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AMR Fleet Status Dashboard</h1>
+        </header>
+
+        <div class="filters">
+            <div class="filter-group">
+                <h3>Filter By:</h3>
+                <div class="filter-options">
+                    <select id="stateFilter" multiple>
+                        <option value="all" selected>All States</option>
+                        <option value="Idle">Idle</option>
+                        <option value="Waiting">Waiting</option>
+                        <option value="Navigating">Navigating</option>
+                        <option value="Charging">Charging</option>
+                        <option value="Homing">Homing</option>
+                    </select>
+                    
+                    <select id="batteryFilter">
+                        <option value="all">All Battery Levels</option>
+                        <option value="critical">Critical (< 20%)</option>
+                        <option value="low">Low (20-40%)</option>
+                        <option value="medium">Medium (40-70%)</option>
+                        <option value="high">High (> 70%)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="sort-group">
+                <h3>Sort By:</h3>
+                <select id="sortBy">
+                    <option value="id">Robot ID</option>
+                    <option value="battery">Battery Level</option>
+                    <option value="weight">Weight</option>
+                    <option value="speed">Speed</option>
+                </select>
+                <button id="sortOrder">↑</button>
+            </div>
+            <div class="random-group">
+                <button id="randomButton" class="random-button">Random Update</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="map-container">
+                <div class="factory-map">
+                    <!-- Map will be rendered here by JavaScript -->
+                </div>
+                <div class="map-legend">
+                    <h3>Robot Status Colors</h3>
+                    <div class="legend-item">
+                        <span class="legend-color Idle"></span>
+                        <span>Idle</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color Waiting"></span>
+                        <span>Waiting</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color Navigating"></span>
+                        <span>Navigating</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color Charging"></span>
+                        <span>Charging</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color Homing"></span>
+                        <span>Homing</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="robot-cards">
+                <!-- Robot status cards will be rendered here by JavaScript -->
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
